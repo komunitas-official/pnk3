@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PNK - Perlindungan Nusantara Komunitas</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* CSS STYLE */
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            overflow-x: hidden;
+            background: #000;
+        }
+
+        /* Latar Belakang Luar Angkasa Animasi */
+        .stars-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: move-stars linear infinite;
+        }
+
+        @keyframes move-stars {
+            from { transform: translateY(0); }
+            to { transform: translateY(-1000px); }
+        }
+
+        section {
+            display: none;
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        section.active { display: flex; }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.2);
+        }
+
+        h1, h2, h3 {
+            color: #00d2ff;
+            text-shadow: 0 0 10px #00d2ff;
+            margin-bottom: 20px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 8px;
+            border: none;
+            background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            filter: brightness(1.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 210, 255, 0.4);
+        }
+
+        /* VIP Card Design */
+        .vip-card {
+            width: 320px;
+            height: 190px;
+            background: linear-gradient(135deg, #111 0%, #333 100%);
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            padding: 20px;
+            position: relative;
+            text-align: left;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+            animation: floating 3s ease-in-out infinite;
+            margin-bottom: 30px;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .card-header { font-weight: bold; color: #ffd700; border-bottom: 1px solid #ffd700; padding-bottom: 5px; margin-bottom: 15px; }
+        .card-body p { margin: 5px 0; font-size: 14px; }
+        .security-chip { position: absolute; bottom: 15px; right: 15px; font-size: 9px; color: #00ffcc; font-family: monospace; }
+
+        .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+        .wa-biz { background: #25d366; }
+    </style>
+</head>
+<body>
+
+    <div class="stars-container" id="starField"></div>
+
+    <audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+
+    <section id="loginSection" class="active">
+        <div class="glass-card">
+            <h1>PNK TERMINAL</h1>
+            <p>Sistem Perlindungan Nusantara</p>
+            <input type="text" id="user" placeholder="Username (Bebas)">
+            <input type="password" id="pass" placeholder="Password (Bebas)">
+            <button onclick="handleLogin()">MASUK SEKARANG</button>
+        </div>
+    </section>
+
+    <section id="dashboardSection">
+        <div class="glass-card">
+            <h2>DASHBOARD PNK</h2>
+            <div class="menu-grid">
+                <button onclick="goToRegis(1)">KOMUNITAS 1</button>
+                <button onclick="goToRegis(2)">KOMUNITAS 2</button>
+                <button onclick="window.open('https://www.tiktok.com/@satriaofficial170?_r=1&_t=ZS-95XtmwCfUSG')">TIKTOK OWNER</button>
+                <button onclick="window.open('https://whatsapp.com/channel/0029VbCSJzPISTkPirtPBx1O')">SALURAN WA</button>
+            </div>
+            <button style="background: #555; margin-top: 20px;" onclick="showAllMembers()">LIHAT SEMUA ANGGOTA</button>
+        </div>
+    </section>
+
+    <section id="regisSection">
+        <div class="glass-card">
+            <h3>PENDAFTARAN ANGGOTA</h3>
+            <input type="text" id="fullName" placeholder="Nama Lengkap">
+            <input type="number" id="age" placeholder="Umur">
+            <input type="date" id="dob">
+            <select id="gender">
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+            </select>
+            <input type="text" id="origin" placeholder="Asal Kota">
+            <textarea id="reason" placeholder="Alasan Bergabung"></textarea>
+            <button onclick="saveData()">SIMPAN & AKTIVASI VIP</button>
+        </div>
+    </section>
+
+    <section id="cardSection">
+        <div id="captureArea" class="vip-card">
+            <div class="card-header"><i class="fas fa-shield-alt"></i> PNK VIP MEMBER</div>
+            <div class="card-body">
+                <p><strong>NAMA:</strong> <span id="resName"></span></p>
+                <p><strong>DOMISILI:</strong> <span id="resOrigin"></span></p>
+                <p><strong>ID:</strong> PNK-<span id="resID"></span></p>
+                <p><strong>STATUS:</strong> <span style="color:#ffd700">ACTIVE</span></p>
+            </div>
+            <div class="security-chip">SECURED BY PNK-AI v3.0</div>
+        </div>
+        
+        <div class="glass-card" style="margin-top: 0;">
+            <button onclick="downloadAlert()">DOWNLOAD KARTU</button>
+            <p style="font-size: 12px; margin: 15px 0 5px;">PILIH METODE MASUK GRUP:</p>
+            <div class="menu-grid">
+                <button onclick="joinWA('biasa')">WA BIASA</button>
+                <button class="wa-biz" onclick="joinWA('bisnis')">WA BISNIS</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // JAVASCRIPT LOGIC
+        let selectedComm = 1;
+        const clickSfx = document.getElementById('clickSound');
+
+        // Bikin Bintang Bergerak
+        const starField = document.getElementById('starField');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDuration = Math.random() * 3 + 2 + 's';
+            starField.appendChild(star);
+        }
+
+        function playSfx() {
+            clickSfx.currentTime = 0;
+            clickSfx.play();
+        }
+
+        function handleLogin() {
+            playSfx();
+            document.getElementById('loginSection').classList.remove('active');
+            document.getElementById('dashboardSection').classList.add('active');
+        }
+
+        function goToRegis(num) {
+            playSfx();
+            selectedComm = num;
+            document.getElementById('dashboardSection').classList.remove('active');
+            document.getElementById('regisSection').classList.add('active');
+        }
+
+        function saveData() {
+            playSfx();
+            const name = document.getElementById('fullName').value;
+            const origin = document.getElementById('origin').value;
+
+            if(!name || !origin) {
+                Swal.fire('Error', 'Mohon lengkapi data!', 'error');
+                return;
+            }
+
+            // Simpan ke fitur saver (Local Storage)
+            const members = JSON.parse(localStorage.getItem('pnk_db') || '[]');
+            members.push({ name, origin, comm: selectedComm });
+            localStorage.setItem('pnk_db', JSON.stringify(members));
+
+            // Tampilkan di Kartu
+            document.getElementById('resName').innerText = name;
+            document.getElementById('resOrigin').innerText = origin;
+            document.getElementById('resID').innerText = Math.floor(1000 + Math.random() * 9000);
+
+            document.getElementById('regisSection').classList.remove('active');
+            document.getElementById('cardSection').classList.add('active');
+        }
+
+        function showAllMembers() {
+            playSfx();
+            const members = JSON.parse(localStorage.getItem('pnk_db') || '[]');
+            let textList = members.length > 0 ? 
+                members.map((m, i) => `${i+1}. ${m.name} - ${m.origin} (K${m.comm})`).join('<br>') : 
+                "Belum ada anggota yang bergabung.";
+
+            Swal.fire({
+                title: 'Database Anggota PNK',
+                html: `<div style="text-align:left; font-size:14px;">${textList}</div>`,
+                background: '#111',
+                color: '#fff',
+                confirmButtonColor: '#00d2ff'
+            });
+        }
+
+        function joinWA(type) {
+            playSfx();
+            const links = {
+                1: "https://chat.whatsapp.com/KJQGOzP9OazAF3MbyUFx65",
+                2: "https://chat.whatsapp.com/L0tUvAFxcw75l6oasLUjHL"
+            };
+            
+            const target = links[selectedComm];
+
+            if(type === 'bisnis') {
+                // Skema otomatis untuk trigger whatsapp bisnis atau pesan
+                window.location.href = `https://wa.me/?text=Halo PNK! Saya ingin bergabung ke grup: ${target}`;
+            } else {
+                window.open(target, '_blank');
+            }
+        }
+
+        function downloadAlert() {
+            playSfx();
+            Swal.fire({
+                title: 'Enkripsi AI Selesai',
+                text: 'Kartu Anggota VIP telah diamankan dan siap diunduh ke perangkat Anda.',
+                icon: 'success',
+                background: '#111',
+                color: '#fff'
+            });
+        }
+    </script>
+</body>
+</html>
